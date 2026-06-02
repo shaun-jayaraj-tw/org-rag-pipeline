@@ -1,0 +1,24 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+
+    "STORAGE_ACCOUNT_NAME": "ragstor<suffix>",
+    "STORAGE_CONTAINER_INPUT": "input-files",
+    "STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=https;AccountName=ragstor<suffix>;AccountKey=<key>;EndpointSuffix=core.windows.net",
+
+    "OPENAI_ENDPOINT": "https://<your-openai>.openai.azure.com/",
+    "OPENAI_API_KEY": "<your-openai-api-key>",
+    "OPENAI_EMBEDDING_DEPLOYMENT": "text-embedding-3-small",
+
+    "SEARCH_ENDPOINT": "https://<your-search>.search.windows.net",
+    "SEARCH_API_KEY": "<your-search-admin-key>",
+    "SEARCH_INDEX_NAME": "documents",
+
+    "CHAT_API_KEY": "<your-chat-api-key>",
+    "APP_SERVICE_URL": "https://<your-app-service>.azurewebsites.net",
+
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "InstrumentationKey=<key>;IngestionEndpoint=..."
+  }
+}

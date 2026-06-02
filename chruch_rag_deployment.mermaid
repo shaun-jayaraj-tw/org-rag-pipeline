@@ -1,0 +1,92 @@
+```mermaid
+flowchart TD
+    subgraph User["👤 User"]
+        U1([Upload Document])
+        U2([Ask Question])
+    end
+
+    subgraph Storage["🗄️ Azure Blob Storage\nragstor<suffix> · UK South · Standard LRS"]
+        S1[/"input-files\n(source documents)"/]
+        S2[/"raw-files\n(audit copies + chunk JSON)"/]
+    end
+
+    subgraph IngestPlane["⚡ Ingest Plane · Canada Central"]
+        subgraph FuncPlan["App Service Plan: rag-func-<suffix>-plan · B1 Basic"]
+            FA["Azure Function App\nrag-func-<suffix>\nPython 3.11\n/api/ingest (POST)"]
+        end
+    end
+
+    subgraph AIPlane["🧠 AI Services · UK South"]
+        subgraph OpenAI["Azure OpenAI\nrag-openai-<suffix> · S0"]
+            EM["text-embedding-3-small\n1536 dims · 30K TPM"]
+            CH["gpt-4o\n2024-11-20 · 10K TPM"]
+        end
+        subgraph Search["Azure AI Search\nrag-search-<suffix> · Basic · aadOrApiKey"]
+            IDX[("documents index\nHNSW vector search\ncontentVector: 1536 dims")]
+        end
+    end
+
+    subgraph APIPlane["🌐 Chat API Plane · Canada Central"]
+        subgraph APIPlan["App Service Plan: rag-plan-<suffix> · F1 Free"]
+            AS["App Service\nrag-api-<suffix>\nFastAPI + Gunicorn + Uvicorn\nPython 3.11\n/chat (POST)\n/docs (Swagger UI)"]
+        end
+    end
+
+    subgraph Security["🔐 Security & Secrets · UK South"]
+        KV["Key Vault\nrag-kv-<suffix>\nStandard · RBAC Auth"]
+    end
+
+    subgraph Observability["📊 Observability · UK South"]
+        LAW["Log Analytics Workspace\nrag-law-<suffix>"]
+        APPI["Application Insights\nrag-appi-<suffix>"]
+        LAW --> APPI
+    end
+
+    %% Ingest flow
+    U1 -->|"upload file"| S1
+    S1 -->|"download file"| FA
+    FA -->|"audit copy + chunk JSON"| S2
+    FA -->|"embed chunk text"| EM
+    EM -->|"1536-dim vector"| FA
+    FA -->|"upload docs + vectors"| IDX
+
+    %% Chat flow
+    U2 -->|"POST /chat\n{question}"| AS
+    AS -->|"embed question"| EM
+    EM -->|"question vector"| AS
+    AS -->|"kNN vector search"| IDX
+    IDX -->|"top-k chunks"| AS
+    AS -->|"question + context"| CH
+    CH -->|"grounded answer"| AS
+    AS -->|"answer + sources"| U2
+
+    %% Secrets
+    FA -.->|"Key Vault Secrets User"| KV
+    AS -.->|"Key Vault Secrets User"| KV
+
+    %% Observability
+    FA -.->|"traces + logs"| APPI
+    AS -.->|"traces + logs"| APPI
+
+    %% RBAC annotations
+    FA -->|"Storage Blob Data Contributor"| S1
+    FA -->|"Search Index Data Contributor\nSearch Service Contributor"| IDX
+    FA -->|"Cognitive Services OpenAI User"| EM
+    AS -->|"Search Index Data Reader"| IDX
+    AS -->|"Cognitive Services OpenAI User"| EM
+    AS -->|"Cognitive Services OpenAI User"| CH
+
+    %% Styling
+    classDef azure fill:#0078D4,stroke:#005A9E,color:#fff
+    classDef storage fill:#FFB900,stroke:#D48800,color:#000
+    classDef ai fill:#6B2D8B,stroke:#4A1D6B,color:#fff
+    classDef compute fill:#107C10,stroke:#0A5A0A,color:#fff
+    classDef security fill:#D83B01,stroke:#A02B01,color:#fff
+    classDef obs fill:#00B7C3,stroke:#008A94,color:#000
+
+    class FA,AS compute
+    class S1,S2 storage
+    class EM,CH,IDX ai
+    class KV security
+    class LAW,APPI obs
+```

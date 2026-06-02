@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location":             { "value": "uksouth" },
+    "environmentName":      { "value": "sandbox" },
+    "openAiEmbeddingModel": { "value": "text-embedding-3-small" },
+    "openAiChatModel":      { "value": "gpt-4o" },
+    "computeLocation":      { "value": "canadacentral" },
+    "deployerObjectId":     { "value": "00000000-0000-0000-0000-000000000000" },
+    "chatApiKey":           { "value": "replace-with-output-of-python3-c-import-secrets-print-secrets.token_urlsafe-32" }
+  }
+}

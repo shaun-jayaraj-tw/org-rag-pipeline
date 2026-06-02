@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+gunicorn>=21.2
+azure-identity>=1.16
+azure-search-documents>=11.5
+openai>=1.30
+pydantic>=2.6

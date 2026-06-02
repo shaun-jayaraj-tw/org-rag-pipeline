@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.log
+
+# Azure Functions
+local.settings.json
+.python_packages/
+
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Deployment artefacts
+api.zip
+*.zip
+
+# Bicep parameters (may contain subscription IDs)
+infra/main.parameters.json
+!infra/main.parameters.example.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

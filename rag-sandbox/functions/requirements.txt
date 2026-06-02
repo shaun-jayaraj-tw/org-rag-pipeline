@@ -1,0 +1,9 @@
+azure-functions>=1.18
+azure-identity>=1.16
+azure-storage-blob>=12.19
+azure-keyvault-secrets>=4.8
+azure-search-documents>=11.5
+openai>=1.30
+pypdf>=4.2
+python-docx>=1.1
+tiktoken>=0.7

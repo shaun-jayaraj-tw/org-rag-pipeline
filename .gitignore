@@ -1,0 +1,18 @@
+# ── Claude Code session files ────────────────────────────────────────────────
+# IMPORTANT: .claude/ may contain live API keys, function keys, and resource
+# names captured during interactive sessions. Never commit this directory.
+.claude/
+
+# ── Deployment artefacts ─────────────────────────────────────────────────────
+*.zip
+api.zip
+
+# ── Bicep parameters (may contain real Object IDs / subscription info) ───────
+rag-sandbox/infra/main.parameters.json
+!rag-sandbox/infra/main.parameters.example.json
+
+# ── Temporary / scratch scripts ──────────────────────────────────────────────
+tmp_scrpts/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
